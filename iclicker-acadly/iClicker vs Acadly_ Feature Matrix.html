@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>iClicker vs Acadly: Feature Matrix</title>
+<meta name="claude:search" content="Interactive feature comparison of the classroom engagement tools iClicker and Acadly for a university learning technology team. Shows which features are shared and which belong to only one tool, with a filterable matrix, a student cost calculator, decision notes and a test-course checklist. Also known as a clicker or student response system comparison.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#F2F0FF;--fg:#12102B;--mut:#5B5878;--card:#fff;--line:#D9D5F5;--ic:#3A36F5;--ac:#E8176B;--sh:#B6EF00;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B0A1C;--fg:#F0EEFF;--mut:#9A97C0;--card:#151333;--line:#2A2756;--ic:#7F7CFF;--ac:#FF5C9A;--on:#0B0A1C}}
+:root[data-theme="dark"]{--bg:#0B0A1C;--fg:#F0EEFF;--mut:#9A97C0;--card:#151333;--line:#2A2756;--ic:#7F7CFF;--ac:#FF5C9A;--on:#0B0A1C}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 'DM Sans',system-ui,sans-serif}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:Syne,'Arial Black',sans-serif;line-height:1;margin:0;letter-spacing:-.02em}
+.mono{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+header{padding:28px 0 8px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+button,input{font:inherit;color:inherit}
+.tg{background:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer;font-family:'DM Mono',monospace;font-size:12px}
+h1{font-size:clamp(44px,9vw,104px);margin:28px 0 14px}
+h1 .a{color:var(--ic)}h1 .b{color:var(--ac)}h1 i{font-style:normal;font-size:.5em;color:var(--mut);padding:0 .15em}
+.lede{max-width:640px;font-size:19px;color:var(--mut)}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center}
+@media(max-width:780px){.hero{grid-template-columns:1fr}}
+svg.v text{font-family:Syne,sans-serif;font-weight:800;text-anchor:middle}
+.v{transform:scale(1.12);transform-origin:right center}
+.v g{cursor:pointer}.v g:hover,.v g:focus{opacity:.85}
+section{padding:56px 0 8px}
+h2{font-size:clamp(28px,4.5vw,46px);margin:8px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:8px 16px;cursor:pointer;font-weight:700;font-size:14px}
+.chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.chip[data-f=both].on{background:var(--sh);color:#12102B;border-color:var(--sh)}
+.chip[data-f=ic].on{background:var(--ic);color:var(--on);border-color:var(--ic)}
+.chip[data-f=ac].on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+input[type=search]{flex:1;min-width:180px;background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:8px 16px}
+.tbl{background:var(--card);border:1.5px solid var(--line);border-radius:20px;overflow-x:auto}
+.in{min-width:640px}
+.hd,.r{display:grid;grid-template-columns:minmax(220px,2.2fr) 1fr 1fr 110px;gap:10px;padding:12px 18px;align-items:center}
+.hd{font-family:'DM Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.08em;border-bottom:1.5px solid var(--line)}
+.hd .a{color:var(--ic)}.hd .b{color:var(--ac)}
+.cat{padding:22px 18px 8px;font-family:Syne,sans-serif;font-weight:800;font-size:20px;border-top:1.5px solid var(--line)}
+.r{border-top:1px dashed var(--line)}
+.r:hover{background:color-mix(in srgb,var(--sh) 12%,transparent)}
+.r b{font-weight:500}.r small{display:block;color:var(--mut);font-size:12.5px;line-height:1.35;margin-top:2px}
+.pill{display:inline-block;font-family:'DM Mono',monospace;font-size:12px;padding:3px 10px;border-radius:99px;border:1.5px solid var(--line);color:var(--mut)}
+.ic .pill.y{background:var(--ic);color:var(--on);border-color:var(--ic)}.ac .pill.y{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.pill.p{border-style:dashed;color:var(--fg);border-color:var(--fg)}.pill.s{color:var(--fg);border-style:dotted;border-color:var(--fg)}
+.tag{font-family:'DM Mono',monospace;font-size:11px;text-transform:uppercase;padding:3px 8px;border-radius:6px;text-align:center}
+.tag.both{background:var(--sh);color:#12102B}.tag.ic{background:var(--ic);color:var(--on)}.tag.ac{background:var(--ac);color:var(--on)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:20px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:22px}
+.card h3{font-size:20px;margin-bottom:8px}.card p{margin:0;color:var(--mut);font-size:15px}
+.card .n{font-family:'DM Mono',monospace;color:var(--ac);font-size:13px}
+.lose ul{margin:10px 0 0;padding-left:18px;font-size:14.5px;color:var(--mut)}
+.lose.a{border-top:6px solid var(--ic)}.lose.b{border-top:6px solid var(--ac)}
+.calc{background:var(--fg);color:var(--bg);border-radius:24px;padding:28px}
+.calc .mono{color:inherit;opacity:.7}
+.bar{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;margin:10px 0;font-size:14px}
+.bar div.t{height:16px;border-radius:99px;background:color-mix(in srgb,var(--bg) 18%,transparent);overflow:hidden}
+.bar div.t i{display:block;height:100%;border-radius:99px;transition:width .3s}
+input[type=range]{width:100%;accent-color:var(--sh)}
+.chk label{display:flex;gap:10px;padding:8px 0;border-top:1px dashed var(--line);cursor:pointer;font-size:15px}
+.chk input{accent-color:var(--ac);margin-top:5px}
+footer{padding:48px 0 64px;color:var(--mut);font-size:13.5px}
+footer a{color:var(--fg)}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+</style>
+</head>
+<body>
+<header><div class="w">
+<div class="top"><span class="mono">UIC · Learning Technology Solutions ·</span><button class="tg" id="tg" type="button" aria-label="Toggle color theme">◐ theme</button></div>
+<div class="hero"><div>
+<h1><span class="a">iClicker</span><i>vs</i><span class="b">Acadly</span></h1>
+<p class="lede">A feature matrix for the two-year engagement-tool decision: what both tools do, what only one does, and what faculty would lose either way. Click the circles to filter the matrix.</p></div>
+<svg class="v" viewBox="0 0 420 250" role="img" aria-label="Venn diagram of shared and unique features">
+<clipPath id="cp"><circle cx="150" cy="115" r="105"/></clipPath>
+<g data-f="ic" role="button" tabindex="0" aria-label="Show only iClicker features"><circle cx="150" cy="115" r="105" fill="var(--ic)"/><text x="88" y="130" font-size="46" fill="var(--on)" id="nIc">0</text></g>
+<g data-f="ac" role="button" tabindex="0" aria-label="Show only Acadly features"><circle cx="270" cy="115" r="105" fill="var(--ac)"/><text x="332" y="130" font-size="46" fill="var(--on)" id="nAc">0</text></g>
+<g data-f="both" role="button" tabindex="0" aria-label="Show shared features"><circle cx="270" cy="115" r="105" clip-path="url(#cp)" fill="var(--sh)"/><text x="210" y="130" font-size="46" fill="#12102B" id="nBoth">0</text></g>
+<text x="88" y="236" font-size="13" fill="var(--fg)">ONLY iCLICKER</text><text x="210" y="21" font-size="13" fill="var(--fg)">SHARED</text><text x="332" y="236" font-size="13" fill="var(--fg)">ONLY ACADLY</text>
+</svg></div></div></header>
+
+<main class="w">
+<section id="matrix"><span class="mono">01 · The matrix</span><h2>Every feature, side by side</h2>
+<div class="chips" id="chips"><button class="chip on" type="button" data-f="all">All</button><button class="chip" type="button" data-f="both">Shared</button><button class="chip" type="button" data-f="ic">Only iClicker</button><button class="chip" type="button" data-f="ac">Only Acadly</button><input type="search" id="q" placeholder="Search features…" aria-label="Search features"></div>
+<div class="tbl"><div class="in"><div class="hd"><span>Feature</span><span class="a">iClicker</span><span class="b">Acadly</span><span>Verdict</span></div><div id="rows"></div></div></div>
+<p class="note">“Not listed” means the feature does not appear on the vendor pages or UIC pages reviewed. It may still exist, so confirm in the test course. “Partly” means a different approach or a restriction (see the small print under each row).</p></section>
+
+<section><span class="mono">02 · Beyond the brief</span><h2>What the surface comparison misses</h2>
+<div class="cards">
+<div class="card"><span class="n">01</span><h3>The overlap is bigger than assumed</h3><p>Both tools do live polling <em>and</em> course setup <em>and</em> Canvas sync. UIC’s own FAQ describes grade sync to Canvas for both. The real split is automation and discussion tools (Acadly) versus pedagogy tools and hardware (iClicker).</p></div>
+<div class="card"><span class="n">02</span><h3>Attendance methods are converging</h3><p>UIC’s 2024 article contrasted iClicker’s GPS with Acadly’s Bluetooth. Today Acadly markets “no geolocation, ever” using a Bluetooth mesh, while iClicker lists Bluetooth proximity as coming soon. iClicker still relies on GPS radius and a student tap.</p></div>
+<div class="card"><span class="n">03</span><h3>The 2024 article is dated</h3><p>It discussed Blackboard. UIC is now moving to Canvas, and both tools document Canvas LTI integration. Re-verify any claim that predates the transition.</p></div>
+<div class="card"><span class="n">04</span><h3>Fine print gates key features</h3><p>Acadly’s fraud alerts, LMS sync and SSO are institution-only. iClicker’s LMS sync “requires admin setup.” Whichever tool stays, the contract should name these explicitly.</p></div>
+<div class="card"><span class="n">05</span><h3>Two very different cost shapes</h3><p>iClicker is free for instructors, with flat student subscriptions that cover all eligible courses. Acadly charges per course after a free first one. See the calculator below.</p></div>
+<div class="card"><span class="n">06</span><h3>The no-phone fallback</h3><p>iClicker supports physical remotes (including a Braille, vibrating model). Acadly is bring-your-own-device only. This matters for exam-style or phone-restricted rooms.</p></div>
+</div></section>
+
+<section><span class="mono">03 · If one goes away</span><h2>What faculty would lose</h2>
+<p class="lede" style="font-size:16px">Built live from the matrix: every feature that exists in only one tool.</p>
+<div class="cards"><div class="card lose a"><h3>Retire Acadly →</h3><p>Faculty lose:</p><ul id="lossA"></ul></div><div class="card lose b"><h3>Retire iClicker →</h3><p>Faculty lose:</p><ul id="lossB"></ul></div></div></section>
+
+<section><span class="mono">04 · Student cost</span><h2>Break-even calculator</h2>
+<div class="calc"><span class="mono">Courses using the tool in one 6-month term</span>
+<div style="display:flex;align-items:center;gap:16px;margin:10px 0 18px"><input type="range" id="n" min="1" max="6" value="3"><b style="font:800 32px Syne,sans-serif" id="nv">3</b></div>
+<div id="bars"></div>
+<p class="note" style="color:inherit;opacity:.75">List prices as of Dec 2026 and a student-pays model. iClicker subscriptions cover all eligible courses; Acadly bills per course (first course free). UIC funds these tools centrally, so real student cost may be $0. Use this for contract-model comparison only.</p></div></section>
+
+<section><span class="mono">05 · Pick by scenario</span><h2>Who each tool fits</h2>
+<div class="cards">
+<div class="card"><h3 style="color:var(--ac)">Acadly fits when…</h3><p>Large or hybrid lectures need hands-off attendance; privacy rules out location tracking; faculty want discussion, Q&amp;A and pre-class work in one place; integrity of attendance records matters.</p></div>
+<div class="card"><h3 style="color:var(--ic)">iClicker fits when…</h3><p>The focus is active-learning pedagogy (confidence ratings, AI question creation, study tools); some rooms need physical remotes; textbooks already bundle it through Macmillan’s Achieve.</p></div>
+</div></section>
+
+<section><span class="mono">06 · Questions for vendors</span><h2>What to ask both vendors</h2>
+<div class="cards">
+<div class="card"><h3>Contract and pricing</h3><ul><li>What 2-year price terms and caps will UIC receive?</li><li>Which features require an institutional or enterprise agreement?</li><li>What happens to student access and course data if UIC does not renew?</li></ul></div>
+<div class="card"><h3>Integration and security</h3><ul><li>What SSO, LTI, HECVAT and data-retention terms apply?</li><li>How is grade and roster synchronization handled, and who administers it?</li><li>What accessibility documentation and support are available?</li></ul></div>
+<div class="card"><h3>Course operations</h3><ul><li>What is the migration path for existing course data and settings?</li><li>Does the platform support course copy and TA or co-instructor delegation?</li><li>Which capabilities shown as planned or partly available are included in UIC’s agreement today?</li></ul></div>
+</div></section>
+</main>
+
+<footer><div class="w"><b>Sources taken from</b> : <a href="https://learning.uic.edu/news-stories/comparing-and-contrasting-iclicker-and-acadly-tools-for-interactive-learning/">UIC LTS comparison article (2024)</a> · <a href="https://learning.uic.edu/resources/virtual-classrooms/attendance/">UIC Attendance Trackers page</a> · <a href="https://www.acadly.com/">acadly.com</a> · <a href="https://www.acadly.com/student-response-system">Acadly engagement</a> · <a href="https://www.acadly.com/pricing">Acadly pricing</a> · <a href="https://www.iclicker.com/">iclicker.com</a> · <a href="https://www.iclicker.com/student-preparedness">iClicker student preparedness</a> · <a href="https://www.iclicker.com/pricing">iClicker pricing</a> · <a href="https://www.iclicker.com/integration">iClicker integration</a> . <a href="https://www.google.com/">Google Search</a> . <a href="https://www.deepseek.com/">DeepSeek Llm</a> </div></footer>
+
+<script>
+const D=[
+["Polling & questions",[
+["Live polls and quizzes","y","y","The core of both tools"],
+["Multiple choice and true/false","y","y"],
+["Numeric and short/open response","y","y"],
+["Anonymous responses","y","y"],
+["Target (click-on-image) questions","y","u","iClicker also lists formula/symbol answers"],
+["Sorting questions","u","y"],
+["Word clouds","u","y"],
+["Math (LaTeX) and images in questions","p","y","iClicker offers formula/symbol answers; Acadly supports LaTeX and images"],
+["Timed quizzes with countdown","u","y"],
+["Emoji reactions","y","u"],
+["Confidence rating on answers","y","u","Students rate how sure they are"],
+["AI question creator from slides or documents","y","u"]]],
+["Engagement beyond polls",[
+["Pre- and post-class assignments","y","y","iClicker Assignments; Acadly scheduled activities"],
+["Discussion threads and live back-channel","u","y"],
+["Student Q&A with upvotes","u","y"],
+["Moderation: approve comments before publishing","u","y"],
+["Contribute-to-consume (answer before seeing others)","u","y"],
+["Study tools: flashcards and practice tests","y","u"],
+["Focus mode and distraction reports","y","u"],
+["Share files, links and video with students","u","y"]]],
+["Attendance",[
+["Instructor-started check-in","y","y"],
+["Scheduled / auto-run sessions","y","y"],
+["Zero-tap detection (student does nothing)","n","y","iClicker needs students to tap Check In"],
+["Geolocation (GPS radius) validation","y","n","Acadly says it never tracks location"],
+["Bluetooth proximity validation","s","y","iClicker lists this as coming soon"],
+["Real-time fraud and anomaly alerts","u","p","Acadly: enterprise and pilot customers only"],
+["Auto-flag late arrivals","y","u"],
+["Manual override and excused status","y","y"],
+["Remote / virtual attendance","y","y"],
+["Co-instructor and TA delegation","u","y"]]],
+["Analytics & gradebook",[
+["In-app gradebook","y","y"],
+["Real-time response insights","y","y"],
+["Student- and question-level CSV/Excel export","y","y","Acadly attendance export is a transaction log; UIC provides a macro to reformat it"],
+["Early-outreach flags for at-risk students","y","p","Acadly offers admin alerts on enterprise plans"],
+["Content-preparedness analytics (views, reads, comments)","u","y"],
+["Administrator reports and alerts","u","y","Enterprise only"]]],
+["Integration & access",[
+["Canvas LTI: roster and grade sync","y","y","Both confirmed in UIC’s attendance FAQ"],
+["Blackboard, Brightspace, Moodle","y","y"],
+["SSO","u","p","Acadly: institutional agreement only"],
+["PowerPoint integration","y","y","iClicker floating toolbar; Acadly PowerPoint add-in"],
+["Zoom / Teams support","p","y","iClicker runs via desktop software; Acadly has a native Zoom integration"],
+["Physical clicker remotes","y","n","Acadly is bring-your-own-device only"],
+["Web, iOS and Android for students","y","y"],
+["Textbook bundle (Macmillan Achieve)","y","u"],
+["Copy course and activities to a new term","u","y"],
+["Use outside class (events, teams, groups)","y","y","iClicker Work/Events; Acadly Here"]]],
+["Pricing & trust",[
+["Free for instructors","y","p","Acadly: first course free, then per-course fees"],
+["Instructor can pay instead of students","u","y"],
+["Institutional / enterprise plan","y","y"],
+["Accessibility and security documentation","p","y","Acadly publishes VPAT and HECVAT; iClicker has an accessibility page and Trust Center"]]]];
+const L={y:"Yes",p:"Partly",s:"Soon",n:"No",u:"Not listed"},H=v=>v==="y"||v==="p";
+const T={both:"Shared",ic:"iClicker",ac:"Acadly"};
+const R=[];D.forEach(([c,rs])=>rs.forEach(r=>R.push({c,f:r[0],i:r[1],a:r[2],n:r[3]||"",t:H(r[1])&&H(r[2])?"both":H(r[1])?"ic":"ac"})));
+let flt="all",qs="";
+const cnt=t=>R.filter(r=>r.t===t).length;
+document.getElementById("nBoth").textContent=cnt("both");
+document.getElementById("nIc").textContent=cnt("ic");
+document.getElementById("nAc").textContent=cnt("ac");
+function draw(){let h="",last="";
+R.filter(r=>(flt==="all"||r.t===flt)&&r.f.toLowerCase().includes(qs)).forEach(r=>{
+if(r.c!==last){h+=`<div class="cat">${r.c}</div>`;last=r.c}
+h+=`<div class="r"><div><b>${r.f}</b>${r.n?`<small>${r.n}</small>`:""}</div><div class="ic"><span class="pill ${r.i}">${L[r.i]}</span></div><div class="ac"><span class="pill ${r.a}">${L[r.a]}</span></div><div><span class="tag ${r.t}">${T[r.t]}</span></div></div>`});
+document.getElementById("rows").innerHTML=h||`<div class="r">No matching features.</div>`;
+document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.f===flt))}
+function setF(f){flt=f;draw();document.getElementById("matrix").scrollIntoView()}
+document.getElementById("chips").onclick=e=>{if(e.target.dataset.f){flt=e.target.dataset.f;draw()}};
+document.getElementById("q").oninput=e=>{qs=e.target.value.toLowerCase();draw()};
+document.querySelectorAll(".v g").forEach(g=>g.onclick=()=>setF(g.dataset.f));
+document.querySelectorAll(".v g").forEach(g=>g.onkeydown=e=>{
+ if(e.key==="Enter"||e.key===" "){e.preventDefault();setF(g.dataset.f)}
+});
+document.getElementById("lossA").innerHTML=R.filter(r=>r.t==="ac").map(r=>`<li>${r.f}</li>`).join("");
+document.getElementById("lossB").innerHTML=R.filter(r=>r.t==="ic").map(r=>`<li>${r.f}</li>`).join("");
+function calc(){const n=+document.getElementById("n").value;
+document.getElementById("nv").textContent=n;
+const o=[["iClicker Pulse",4.99,"var(--ic)"],["iClicker Pro",15.99,"var(--ic)"],["Acadly Basic",3*n,"var(--ac)"],["Acadly Pro",5*n,"var(--ac)"]];
+document.getElementById("bars").innerHTML=o.map(([l,v,c])=>`<div class="bar"><span>${l}</span><div class="t"><i style="width:${Math.min(100,v/30*100)}%;background:${c}"></i></div><b>$${v.toFixed(2)}</b></div>`).join("")}
+document.getElementById("n").oninput=calc;
+document.getElementById("tg").onclick=()=>{
+ const r=document.documentElement;
+ const dark=r.dataset.theme==="dark"||(!r.dataset.theme&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+ r.dataset.theme=dark?"light":"dark";
+};
+draw();calc();
+</script>
+</body>
+</html>
